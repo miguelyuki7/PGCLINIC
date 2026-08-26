@@ -1,0 +1,103 @@
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-cta">
+      <div>
+        <span class="eyebrow">Próximo passo</span>
+        <h2 class="footer-cta__title">O primeiro passo para sorrir com mais confiança começa aqui.</h2>
+      </div>
+      <button type="button" class="btn btn--on-dark" data-agendar>
+        Agendar avaliação
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-brand__chip"><img src="assets/img/blume-monograma.png" alt="Blume" width="515" height="515"></span>
+        <p class="footer-brand__tagline">{{site.shortDescription}}</p>
+        <ul class="footer-social">
+          <li><a href="{{WA_LINK}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.75 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.7 9.8c0 3.9 3 6.6 6.6 6.6.6 0 1.1-.4 1.2-1l.1-.7c.1-.4-.1-.8-.5-1l-1.5-.7c-.3-.1-.7-.1-.9.2l-.4.5c-1-.5-1.9-1.3-2.4-2.4l.5-.4c.3-.2.3-.6.2-.9l-.7-1.5c-.2-.4-.6-.6-1-.5l-.7.1c-.6.1-1 .6-1 1.2z"/></svg>
+            WhatsApp {{contact.whatsappDisplay}}</a></li>
+          <li><a href="{{contact.instagram}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg>
+            Instagram {{contact.instagramHandle}}</a></li>
+          <li><a href="{{contact.mapsUrl}}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+            Como chegar</a></li>
+        </ul>
+      </div>
+
+      <nav class="footer-col" aria-label="Navegação do site">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="sobre.html">A Blume</a></li>
+          <li><a href="equipe.html">Profissionais</a></li>
+          <li><a href="tratamentos.html">Tratamentos</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Tratamentos">
+        <h3>Tratamentos</h3>
+        <ul>
+          <li><a href="harmonizacao-orofacial.html">Harmonização Orofacial</a></li>
+          <li><a href="lentes-e-facetas.html">Lentes e Facetas</a></li>
+          <li><a href="ortodontia-estetica.html">Ortodontia Estética</a></li>
+          <li><a href="reabilitacao-oral.html">Reabilitação Oral</a></li>
+          <li><a href="odontologia-preventiva.html">Odontologia Preventiva</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h3>Atendimento</h3>
+        <ul class="footer-hours">
+{{FOOTER_HOURS}}
+        </ul>
+        <p class="footer-col__note">Atendimento por horário marcado. Consulte encaixes pelo WhatsApp.</p>
+      </div>
+    </div>
+
+    <hr class="footer-rule">
+
+    <!--
+      ================= BLOCO LEGAL =================
+      Preencha `legal.cnpj`, `legal.responsavelTecnico` e `legal.cro` em
+      site.config.json e rode `python3 build.py`. Enquanto estiverem vazios,
+      as linhas correspondentes NÃO são publicadas (nada de dado inventado)
+      e o build avisa no terminal o que ainda falta.
+      A identificação do responsável técnico e do registro no CRO é
+      obrigatória na publicidade odontológica no Brasil.
+    -->
+    <div class="footer-legal">
+      <div class="footer-legal__notices">
+        <p><strong>Aviso importante.</strong> O conteúdo deste site tem caráter meramente informativo e não substitui consulta, diagnóstico ou tratamento realizados por profissional habilitado. Todo tratamento depende de avaliação clínica individual.</p>
+        <p><strong>Sobre resultados.</strong> Nenhum resultado é garantido ou prometido. A resposta a cada procedimento varia conforme as condições de saúde, a anatomia e os cuidados de cada paciente. Imagens e depoimentos referem-se a experiências individuais e não representam garantia de resultado, em observância ao Código de Ética Odontológica (Resolução CFO-118/2012) e às normas do Conselho Federal de Odontologia sobre publicidade em odontologia.</p>
+        <p><strong>Urgências.</strong> Este site e nossos canais digitais não realizam atendimento de urgência ou emergência. Em caso de emergência, procure o serviço de saúde mais próximo ou ligue 192 (SAMU).</p>
+        <p><strong>Privacidade.</strong> Os dados informados nos formulários são utilizados exclusivamente para responder ao seu contato e organizar o agendamento, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelos nossos canais de contato.</p>
+      </div>
+
+      <div class="footer-legal__meta">
+        <ul class="footer-legal__ids">
+{{LEGAL_IDS}}
+        </ul>
+        <div class="footer-legal__bottom">
+          <p class="copyright">
+            &copy; <span data-year>{{YEAR}}</span> {{site.legalName}}. Todos os direitos reservados.
+            <span class="copyright__sep" aria-hidden="true">·</span>
+            A marca <strong>Blume</strong>, o logotipo, os textos, as fotografias e o layout deste site são protegidos pela Lei nº 9.610/1998 (Direitos Autorais) e pela Lei nº 9.279/1996 (Propriedade Industrial). Reprodução total ou parcial vedada sem autorização prévia e por escrito.
+          </p>
+          <ul class="footer-legal__links">
+            <li><a href="politica-de-privacidade.html">Política de Privacidade</a></li>
+            <li><a href="termos-de-uso.html">Termos de Uso</a></li>
+            <li><a href="contato.html">Contato</a></li>
+          </ul>
+{{CREDITO}}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</footer>

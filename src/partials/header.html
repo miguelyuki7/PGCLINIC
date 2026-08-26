@@ -1,0 +1,48 @@
+<header class="site-header" id="siteHeader">
+  <div class="container site-header__inner">
+    <a href="index.html" class="brand" aria-label="Blume — página inicial">
+      <img class="brand__mark" src="assets/img/blume-monograma.png" alt="" width="515" height="515" aria-hidden="true">
+      <span class="brand__text">
+        <strong>Blume</strong>
+        <em>Odontologia &amp; Estética</em>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <ul class="nav__list">
+{{NAV_DESKTOP}}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <button type="button" class="btn btn--primary btn--sm header-cta" data-agendar>
+        Agendar avaliação
+      </button>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navDrawer" aria-label="Abrir menu">
+        <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="nav-drawer" id="navDrawer" hidden>
+  <div class="nav-drawer__scrim" data-drawer-close></div>
+  <div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+    <div class="nav-drawer__top">
+      <span class="nav-drawer__eyebrow">Menu</span>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="Fechar menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Navegação do menu">
+      <ul class="nav-drawer__list">
+{{NAV_MOBILE}}
+      </ul>
+    </nav>
+    <div class="nav-drawer__foot">
+      <button type="button" class="btn btn--primary btn--block" data-agendar>Agendar avaliação</button>
+      <a class="btn btn--ghost btn--block" href="{{WA_LINK}}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <p class="nav-drawer__meta">{{contact.whatsappDisplay}} · {{contact.instagramHandle}}</p>
+    </div>
+  </div>
+</div>

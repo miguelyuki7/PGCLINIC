@@ -1,0 +1,102 @@
+<!-- ============ POP-UP DE AGENDAMENTO ============ -->
+<div class="modal" id="agendarModal" hidden>
+  <div class="modal__scrim" data-modal-close></div>
+
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="agendarTitulo" aria-describedby="agendarIntro">
+    <button type="button" class="modal__close icon-btn" data-modal-close aria-label="Fechar agendamento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="modal__aside" aria-hidden="true">
+      <span class="modal__mark"></span>
+      <p class="modal__quote">"Beleza natural.<br>Sem exageros."</p>
+      <ul class="modal__points">
+        <li>Avaliação com diagnóstico e plano de tratamento</li>
+        <li>Atendimento por horário marcado, sem espera</li>
+        <li>Resposta pela equipe em horário comercial</li>
+      </ul>
+    </div>
+
+    <div class="modal__body">
+      <form class="agendar-form" id="agendarForm" novalidate>
+        <span class="eyebrow">Agendamento</span>
+        <h2 class="modal__title" id="agendarTitulo">Vamos reservar o seu horário</h2>
+        <p class="modal__intro" id="agendarIntro">Preencha os dados abaixo. Ao enviar, abrimos o WhatsApp da clínica com a sua solicitação já escrita — você só confirma o envio.</p>
+
+        <div class="field">
+          <label for="agNome">Nome completo <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+          <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="agTelefone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="agTelefone" name="telefone" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000" maxlength="16">
+            <p class="field__error" data-error-for="agTelefone" hidden>Informe um número com DDD.</p>
+          </div>
+          <div class="field">
+            <label for="agTratamento">Tratamento de interesse</label>
+            <div class="select-wrap">
+              <select id="agTratamento" name="tratamento">
+                <option value="Avaliação geral">Ainda não sei — quero uma avaliação</option>
+                <option value="Harmonização Orofacial">Harmonização Orofacial</option>
+                <option value="Lentes de Contato Dental e Facetas">Lentes de Contato Dental e Facetas</option>
+                <option value="Ortodontia Estética">Ortodontia Estética</option>
+                <option value="Reabilitação Oral">Reabilitação Oral</option>
+                <option value="Odontologia Preventiva">Odontologia Preventiva e Família</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="field field--chips">
+          <legend>Melhor período para você</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
+            <label class="chip"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
+            <label class="chip"><input type="radio" name="periodo" value="Indiferente" checked><span>Indiferente</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field field--chips">
+          <legend>É a sua primeira vez na Blume?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="vinculo" value="Primeira visita" checked><span>Primeira visita</span></label>
+            <label class="chip"><input type="radio" name="vinculo" value="Já sou paciente"><span>Já sou paciente</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="agMensagem">Algo que devemos saber antes? <span class="opt">(opcional)</span></label>
+          <textarea id="agMensagem" name="mensagem" rows="3" placeholder="Ex.: sensibilidade, tratamento em andamento, dias que funcionam melhor…"></textarea>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" id="agConsent" name="consent" required>
+          <span>Autorizo a Blume a usar meus dados para responder este contato e agendar o atendimento, conforme a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</span>
+        </label>
+        <p class="field__error" data-error-for="agConsent" hidden>Precisamos do seu consentimento para seguir.</p>
+
+        <div class="agendar-form__foot">
+          <button type="submit" class="btn btn--primary btn--block">
+            Enviar pelo WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="agendar-form__note">Horário de atendimento: segunda a sexta, 09:00–12:00 e 13:30–18:30. Este canal não atende urgências.</p>
+        </div>
+      </form>
+
+      <div class="agendar-done" id="agendarDone" hidden>
+        <span class="agendar-done__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        </span>
+        <h2 class="modal__title">Abrimos o WhatsApp para você</h2>
+        <p class="modal__intro">Sua solicitação já está escrita na conversa — basta tocar em enviar. Se a janela não abriu, use o botão abaixo.</p>
+        <a class="btn btn--primary btn--block" id="agendarFallback" href="{{WA_LINK}}" target="_blank" rel="noopener">Abrir o WhatsApp novamente</a>
+        <button type="button" class="btn btn--ghost btn--block" data-modal-close>Fechar</button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+{
+  "_comment": "Ponto único de verdade do site. Edite aqui e rode `python3 build.py`. Campos vazios são simplesmente omitidos das páginas — o build avisa quais faltam.",
+
+  "site": {
+    "baseUrl": "https://www.blumeclinic.com.br",
+    "locale": "pt_BR",
+    "name": "Blume",
+    "legalName": "Blume — Clínica Odontológica e Estética",
+    "tagline": "Beleza natural. Sem exageros.",
+    "shortDescription": "Odontologia especializada e estética facial guiadas por precisão técnica e sensibilidade."
+  },
+
+  "contact": {
+    "whatsapp": "5548991262663",
+    "whatsappDisplay": "(48) 99126-2663",
+    "instagram": "https://www.instagram.com/odontologiablume/",
+    "instagramHandle": "@odontologiablume",
+    "email": "",
+    "mapsUrl": "https://www.google.com/maps?cid=17009201437339108414&hl=pt-BR"
+  },
+
+  "address": {
+    "street": "",
+    "district": "",
+    "city": "",
+    "state": "SC",
+    "postalCode": "",
+    "country": "BR"
+  },
+
+  "hours": [
+    { "days": "Segunda a sexta", "time": "09:00 – 12:00 · 13:30 – 18:30", "schemaDays": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:30" },
+    { "days": "Sábado e domingo", "time": "Fechado", "schemaDays": [], "opens": "", "closes": "" }
+  ],
+
+  "legal": {
+    "cnpj": "",
+    "responsavelTecnico": "",
+    "cro": "",
+    "creditoDesenvolvimento": "",
+    "creditoDesenvolvimentoUrl": ""
+  }
+}
