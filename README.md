@@ -163,14 +163,65 @@ arquivos `.woff2`, coloque em `assets/fonts/`, troque o `<link>` de
 
 ---
 
-## 8. Publicar
+## 8. Prévia num arquivo único
 
-Não há etapa de compilação além do `build.py`. Suba a raiz do projeto para
-qualquer hospedagem estática (GitHub Pages, Netlify, Vercel, Cloudflare Pages,
-Hostinger, S3). Se o servidor permitir, aponte a página de erro 404 para
-`404.html`.
+Para conferir ou mandar para alguém sem servidor nem hospedagem:
 
-Para testar localmente:
+```bash
+python3 scripts/preview.py   # gera preview.html
+```
+
+As treze páginas viram rotas trocadas por JavaScript, e CSS, JS e imagens ficam
+embutidos. Basta abrir o arquivo, inclusive no celular. Ele está no
+`.gitignore`: é material de conferência, não o site.
+
+Duas diferenças em relação ao site publicado, por serem inerentes a um arquivo
+único: as páginas compartilham uma URL só (o `#/pagina.html` indica a rota), e
+as revelações de seção aparecem prontas ao trocar de página em vez de surgirem
+com a rolagem. O fundo animado, o pop-up e o layout são exatamente os mesmos.
+
+**Não publique `preview.html` como o site.** Buscadores precisam de uma URL,
+um título e uma canônica por página — o que só os arquivos do `build.py` têm.
+
+---
+
+## 9. Publicar na Vercel
+
+O site é estático puro: sem build step, sem framework, sem dependências. A
+Vercel serve a raiz do projeto como está.
+
+**Pelo navegador (mais simples):** em vercel.com → *Add New* → *Project* →
+importe o repositório. Em *Framework Preset* escolha **Other**, deixe *Build
+Command* e *Output Directory* vazios, e clique em *Deploy*.
+
+**Pelo terminal:**
+
+```bash
+npm i -g vercel
+vercel          # prévia
+vercel --prod   # produção
+```
+
+**Sem repositório:** arraste a pasta do projeto para vercel.com/new — a Vercel
+aceita upload direto.
+
+Depois do primeiro deploy, três coisas:
+
+1. Ligue o domínio em *Settings → Domains*.
+2. Troque `site.baseUrl` em `site.config.json` pelo domínio real e rode
+   `python3 build.py` de novo — ele alimenta as canônicas, o Open Graph e o
+   `sitemap.xml`.
+3. Cadastre `https://seudominio.com.br/sitemap.xml` no Google Search Console.
+
+O `vercel.json` já cuida de cabeçalhos de segurança (`nosniff`,
+`Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) e de cache dos
+assets. O cache é curto de propósito — uma hora, com revalidação em segundo
+plano por um dia. Como os arquivos em `assets/` não têm hash no nome, um cache
+longo faria uma correção de CSS levar semanas para chegar a quem já visitou.
+
+A página 404 funciona sozinha: a Vercel serve `404.html` automaticamente.
+
+Para testar localmente antes:
 
 ```bash
 python3 -m http.server 8000

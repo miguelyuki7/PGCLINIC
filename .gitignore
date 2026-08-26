@@ -1,0 +1,11 @@
+# Gerado por scripts/preview.py apenas para conferência — ~950 KB de conteúdo
+# duplicado. O site que vai ao ar são os .html gerados por build.py.
+preview.html
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
