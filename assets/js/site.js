@@ -48,7 +48,9 @@
         doc.body.style.top = '';
         doc.body.style.width = '';
         doc.body.classList.remove('is-locked');
-        window.scrollTo(0, offset);
+        // 'instant' é obrigatório aqui: o CSS usa scroll-behavior:smooth, e sem
+        // isso a página desliza de volta ao fechar o pop-up, parecendo defeito.
+        window.scrollTo({ top: offset, left: 0, behavior: 'instant' });
       }
     };
   })();

@@ -204,7 +204,27 @@ arquivos `.woff2`, coloque em `assets/fonts/`, troque o `<link>` de
 
 ---
 
-## 8. Prévia num arquivo único
+## 8. Auditoria
+
+Duas varreduras, para rodar antes de publicar qualquer mudança:
+
+```bash
+python3 build.py --check          # tokens, meta e estrutura das páginas
+python3 scripts/audit.py          # links, arquivos, IDs, tags, SEO, JSON-LD, sitemap
+node scripts/audit.mjs            # contraste, teclado, foco, alvos de toque, sem-JS
+```
+
+A segunda precisa do site servido em `http://127.0.0.1:8899` e do Playwright.
+
+O que a auditoria de navegador cobre, nas 13 páginas e em dois tamanhos:
+contraste WCAG AA compondo transparências, tamanho de alvo de toque
+(WCAG 2.5.8), rótulos de formulário, ordem de títulos, `lang`, foco preso no
+pop-up, abertura e fechamento só pelo teclado, restauração da rolagem,
+`prefers-reduced-motion` e o site com JavaScript desligado.
+
+---
+
+## 9. Prévia num arquivo único
 
 Para conferir ou mandar para alguém sem servidor nem hospedagem:
 
@@ -226,7 +246,7 @@ um título e uma canônica por página — o que só os arquivos do `build.py` t
 
 ---
 
-## 9. Publicar na Vercel
+## 10. Publicar na Vercel
 
 O site é estático puro: sem build step, sem framework, sem dependências. A
 Vercel serve a raiz do projeto como está.
