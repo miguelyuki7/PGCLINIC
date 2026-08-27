@@ -1,0 +1,89 @@
+<!-- ============ POP-UP DE AGENDAMENTO ============ -->
+<div class="modal" id="agendarModal" hidden data-especialistas='{{AGENDAR_DADOS}}'>
+  <div class="modal__scrim" data-modal-close></div>
+
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="agendarTitulo">
+    <button type="button" class="modal__close icon-btn" data-modal-close aria-label="Fechar agendamento">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <aside class="modal__aside" aria-hidden="true">
+      <span class="modal__mark"></span>
+      <p class="modal__quote">"Beleza natural.<br>Sem exageros."</p>
+      <span class="modal__place">Florianópolis · SC</span>
+    </aside>
+
+    <div class="modal__body">
+
+      <!-- ---------- passo 1: escolher o tratamento ---------- -->
+      <section class="step-panel" data-step="1">
+        <span class="eyebrow">Agendamento</span>
+        <h2 class="modal__title" id="agendarTitulo">Qual tratamento te interessa?</h2>
+
+        <div class="picks">
+{{AGENDAR_PICKS}}
+        </div>
+      </section>
+
+      <!-- ---------- passo 2: dados ---------- -->
+      <section class="step-panel" data-step="2" hidden>
+        <button type="button" class="step-back" data-step-back>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          trocar tratamento
+        </button>
+
+        <div class="chosen" id="agendarEscolha">
+          <img class="chosen__face" id="agendarFace" src="assets/img/blume-monograma.png" alt="" width="640" height="640" aria-hidden="true">
+          <span class="chosen__text">
+            <strong id="agendarTratamentoLabel">Avaliação geral</strong>
+            <span id="agendarEspecialistaLabel">A equipe indica o caminho</span>
+          </span>
+        </div>
+        <p class="chosen__agenda" id="agendarAgenda" hidden></p>
+
+        <form class="agendar-form" id="agendarForm" novalidate>
+          <input type="hidden" id="agTratamento" name="tratamento" value="Avaliação geral">
+
+          <div class="field">
+            <label for="agNome">Seu nome <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+            <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
+          </div>
+
+          <fieldset class="field field--chips" id="agQuando">
+            <legend id="agQuandoLegenda">Melhor período</legend>
+            <div class="chips" id="agQuandoChips"></div>
+          </fieldset>
+
+          <details class="extra">
+            <summary>Quer contar algo antes?</summary>
+            <div class="field">
+              <label class="sr-only" for="agMensagem">Observação</label>
+              <textarea id="agMensagem" name="mensagem" rows="3" placeholder="Sensibilidade, tratamento em andamento, dias que funcionam melhor…"></textarea>
+            </div>
+          </details>
+
+          <button type="submit" class="btn btn--primary btn--block">
+            Enviar pelo WhatsApp
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="agendar-form__note">Ao enviar você abre o WhatsApp com a mensagem pronta e concorda com a <a href="politica-de-privacidade.html">Política de Privacidade</a>. Não atendemos urgências por aqui.</p>
+        </form>
+      </section>
+
+      <!-- ---------- passo 3: pronto ---------- -->
+      <section class="step-panel" data-step="3" hidden>
+        <div class="agendar-done">
+          <span class="agendar-done__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+          </span>
+          <h2 class="modal__title" tabindex="-1">Abrimos o WhatsApp</h2>
+          <p class="modal__intro">Sua mensagem já está escrita na conversa — só toque em enviar.</p>
+          <a class="btn btn--primary btn--block" id="agendarFallback" href="{{WA_LINK}}" target="_blank" rel="noopener">Abrir o WhatsApp de novo</a>
+          <button type="button" class="btn btn--ghost btn--block" data-modal-close>Fechar</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>

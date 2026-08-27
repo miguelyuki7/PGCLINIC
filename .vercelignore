@@ -1,0 +1,11 @@
+# O que vai ao ar são os .html gerados na raiz mais assets/.
+# Fontes e ferramentas de build não precisam ser publicadas.
+src/
+scripts/
+build.py
+site.config.json
+README.md
+preview.html
+__pycache__/
+*.pyc
+.git/

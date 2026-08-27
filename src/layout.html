@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF6EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#363725" media="(prefers-color-scheme: dark)">
+
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<meta name="robots" content="{{ROBOTS}}">
+
+<meta property="og:site_name" content="{{site.legalName}}">
+<meta property="og:locale" content="{{site.locale}}">
+<meta property="og:type" content="{{OG_TYPE}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="{{CANONICAL}}">
+<meta property="og:image" content="{{site.baseUrl}}/assets/img/og-blume.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+
+<script>
+/* Guarda de movimento: só esconde elementos para animar quando há JS e o
+   visitante não pediu menos movimento. Se o GSAP não iniciar em 2,5 s,
+   tudo é revelado — o conteúdo nunca fica preso invisível. */
+(function(){
+  var d = document.documentElement;
+  var m = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (m && m.matches) return;
+  d.classList.add('has-motion');
+  window.setTimeout(function(){
+    if (!d.classList.contains('motion-ready')) d.classList.remove('has-motion');
+  }, 2500);
+})();
+</script>
+
+<script type="application/ld+json">{{JSONLD}}</script>
+</head>
+<body class="{{BODY_CLASS}}" data-page="{{SLUG}}">
+
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- Camada de fundo animada (GSAP) — puramente decorativa -->
+<div class="bg-stage" aria-hidden="true">
+  <span class="bg-orb bg-orb--1"></span>
+  <span class="bg-orb bg-orb--2"></span>
+  <span class="bg-orb bg-orb--3"></span>
+  <span class="bg-mark bg-mark--a"></span>
+  <span class="bg-mark bg-mark--b"></span>
+  <span class="bg-mark bg-mark--c"></span>
+  <span class="bg-grain"></span>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
+
+{{HEADER}}
+
+<main id="conteudo">
+{{CONTENT}}
+</main>
+
+{{FOOTER}}
+
+{{FLOAT}}
+
+{{MODAL}}
+
+<script src="assets/js/gsap.min.js" defer></script>
+<script src="assets/js/scrolltrigger.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

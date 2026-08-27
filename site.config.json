@@ -1,0 +1,214 @@
+{
+  "_comment": "Ponto único de verdade do site. Edite aqui e rode `python3 build.py`. Campos vazios são simplesmente omitidos das páginas — o build avisa quais faltam.",
+  "site": {
+    "baseUrl": "https://www.blumeclinic.com.br",
+    "locale": "pt_BR",
+    "name": "Blume",
+    "legalName": "Blume — Clínica Odontológica e Estética",
+    "tagline": "Beleza natural. Sem exageros.",
+    "shortDescription": "Odontologia especializada e estética facial guiadas por precisão técnica e sensibilidade."
+  },
+  "contact": {
+    "whatsapp": "5548991262663",
+    "whatsappDisplay": "(48) 99126-2663",
+    "instagram": "https://www.instagram.com/odontologiablume/",
+    "instagramHandle": "@odontologiablume",
+    "email": "",
+    "mapsUrl": "https://www.google.com/maps?cid=17009201437339108414&hl=pt-BR"
+  },
+  "address": {
+    "street": "",
+    "district": "",
+    "city": "",
+    "state": "SC",
+    "postalCode": "",
+    "country": "BR"
+  },
+  "hours": [
+    {
+      "days": "Segunda a sexta",
+      "time": "09:00 – 12:00 · 13:30 – 18:30",
+      "schemaDays": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:30"
+    },
+    {
+      "days": "Sábado e domingo",
+      "time": "Fechado",
+      "schemaDays": [],
+      "opens": "",
+      "closes": ""
+    }
+  ],
+  "legal": {
+    "cnpj": "",
+    "responsavelTecnico": "",
+    "cro": "",
+    "creditoDesenvolvimento": "",
+    "creditoDesenvolvimentoUrl": ""
+  },
+  "team": [
+    {
+      "id": "vitoria",
+      "nome": "Vitória",
+      "papel": "Estética Facial & Harmonização",
+      "papelCurto": "Estética facial",
+      "agenda": "",
+      "agendaCurta": "",
+      "dias": [],
+      "foto": "equipe-vitoria.jpg",
+      "cro": "",
+      "whatsapp": "",
+      "bio": "Com olhar atento e acolhedor, conduz os tratamentos estéticos em busca da harmonia entre sorriso e rosto — sempre respeitando a individualidade de cada paciente.",
+      "atuacao": [
+        "Harmonização orofacial e procedimentos minimamente invasivos",
+        "Leitura de proporções faciais e planejamento estético",
+        "Condução de casos em conjunto com a área odontológica"
+      ],
+      "frase": "Beleza real é aquela que já existe em cada rosto. Meu trabalho é realçá-la, nunca mudá-la."
+    },
+    {
+      "id": "leandro",
+      "nome": "Leandro",
+      "papel": "Odontologia Clínica & Reabilitação",
+      "papelCurto": "Odontologia clínica",
+      "agenda": "",
+      "agendaCurta": "",
+      "dias": [],
+      "foto": "equipe-leandro.jpg",
+      "cro": "",
+      "whatsapp": "",
+      "bio": "Atua com precisão em diagnóstico, planejamento e tratamentos completos, unindo técnica apurada e cuidado em cada etapa — da avaliação ao resultado final.",
+      "atuacao": [
+        "Diagnóstico, planejamento e reabilitação oral",
+        "Lentes de contato dental, facetas e restaurações estéticas",
+        "Condução de casos complexos em etapas definidas"
+      ],
+      "frase": "Um sorriso saudável é a base de tudo. Cuidar dos detalhes é o que garante um trabalho que dura."
+    },
+    {
+      "id": "ana-paula",
+      "nome": "Ana Paula Busch",
+      "papel": "Ortodontia & Alinhadores",
+      "papelCurto": "Ortodontia",
+      "agenda": "Terças e sextas, toda semana",
+      "agendaCurta": "ter e sex",
+      "dias": [
+        "Terça",
+        "Sexta"
+      ],
+      "foto": "equipe-ana-paula.jpg",
+      "cro": "",
+      "whatsapp": "",
+      "bio": "Cirurgiã-dentista graduada pela USP, especialista em Ortodontia pela NORTH e Invisalign Doctor. Ama o que faz — e poder devolver o conforto de um novo sorriso pela ortodontia é o que move o trabalho.",
+      "atuacao": [
+        "Ortodontia com aparelhos fixos e estéticos",
+        "Alinhadores invisíveis — Invisalign Doctor",
+        "Planejamento digital da movimentação dos dentes"
+      ],
+      "frase": "Trazer o conforto do novo sorriso proporcionado pela ortodontia é o meu maior prazer."
+    },
+    {
+      "id": "leticia",
+      "nome": "Letícia Barossi",
+      "papel": "Odontopediatria & Resina Composta",
+      "papelCurto": "Odontopediatria",
+      "agenda": "Duas vezes por mês, em datas combinadas",
+      "agendaCurta": "2x por mês",
+      "dias": [],
+      "foto": "equipe-leticia.jpg",
+      "cro": "",
+      "whatsapp": "",
+      "bio": "Gaúcha, mora em Florianópolis há cerca de dez anos. Formada em Odontologia pela UNISUL e especialista em Odontopediatria pela ABCD. A segunda paixão são as restaurações em resina composta.",
+      "atuacao": [
+        "Odontopediatria — bebês, crianças e adolescentes",
+        "Primeira consulta e adaptação da criança ao consultório",
+        "Restaurações em resina composta"
+      ],
+      "frase": "A odontopediatria é um desafio diário e encantador. Cada sorriso no fim da consulta me dá mais certeza de que escolhi o caminho certo."
+    }
+  ],
+  "agendar": [
+    {
+      "tratamento": "Harmonização Orofacial",
+      "rotulo": "Harmonização orofacial",
+      "especialista": "vitoria",
+      "pagina": "harmonizacao-orofacial.html"
+    },
+    {
+      "tratamento": "Lentes de Contato Dental e Facetas",
+      "rotulo": "Lentes e facetas",
+      "especialista": "leandro",
+      "pagina": "lentes-e-facetas.html"
+    },
+    {
+      "tratamento": "Ortodontia Estética",
+      "rotulo": "Aparelho estético",
+      "especialista": "ana-paula",
+      "pagina": "ortodontia-estetica.html"
+    },
+    {
+      "tratamento": "Alinhadores invisíveis",
+      "rotulo": "Alinhadores invisíveis",
+      "especialista": "ana-paula",
+      "pagina": "ortodontia-estetica.html"
+    },
+    {
+      "tratamento": "Reabilitação Oral",
+      "rotulo": "Implantes e próteses",
+      "especialista": "leandro",
+      "pagina": "reabilitacao-oral.html"
+    },
+    {
+      "tratamento": "Odontopediatria",
+      "rotulo": "Odontopediatria",
+      "especialista": "leticia",
+      "pagina": "odontologia-preventiva.html"
+    },
+    {
+      "tratamento": "Odontologia Preventiva",
+      "rotulo": "Prevenção e limpeza",
+      "especialista": "leticia",
+      "pagina": "odontologia-preventiva.html"
+    },
+    {
+      "tratamento": "Avaliação geral",
+      "rotulo": "Ainda não sei",
+      "especialista": "",
+      "pagina": "tratamentos.html"
+    }
+  ],
+  "espaco": [
+    {
+      "foto": "clinica-recepcao.jpg",
+      "legenda": "Recepção",
+      "alt": "Recepção da clínica, com balcão branco, poltronas rosas e plantas junto à porta de vidro"
+    },
+    {
+      "foto": "clinica-consultorio.jpg",
+      "legenda": "Consultório",
+      "alt": "Consultório odontológico com cadeira clara, marcenaria em ripado de madeira, luminárias de cobre e parede verde"
+    },
+    {
+      "foto": "clinica-estetica.jpg",
+      "legenda": "Sala de estética",
+      "alt": "Sala de estética com maca branca, espelho em arco, prateleiras de cobre e iluminação indireta"
+    },
+    {
+      "foto": "clinica-odontopediatria.jpg",
+      "legenda": "Ala de odontopediatria",
+      "alt": "Corredor em ripado de madeira com iluminação linear e porta identificada como Odontopediatria"
+    },
+    {
+      "foto": "clinica-espaco-infantil.jpg",
+      "legenda": "Espaço infantil",
+      "alt": "Sala infantil com painel de fundo do mar cobrindo paredes e teto, com golfinhos, tartaruga e peixes"
+    }
+  ]
+}

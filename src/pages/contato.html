@@ -1,0 +1,166 @@
+<!--meta {
+  "slug": "contato.html",
+  "title": "Contato e agendamento | Blume Clínica Odontológica e Estética",
+  "description": "Fale com a Blume pelo WhatsApp, veja o horário de atendimento e agende sua avaliação. Atendimento por horário marcado, de segunda a sexta.",
+  "schemaType": "ContactPage",
+  "breadcrumb": [["Início", "index.html"], ["Contato", "contato.html"]],
+  "priority": "0.9"
+} -->
+
+<section class="page-hero">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="breadcrumb" aria-label="Trilha de navegação">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li aria-current="page">Contato</li>
+        </ol>
+      </nav>
+      <span class="eyebrow">Contato e agendamento</span>
+      <h1>Vamos reservar o <em>seu</em> horário.</h1>
+      <p class="lede">Escolha o canal que preferir. A equipe responde em horário comercial e ajuda a encontrar um horário que caiba na sua rotina.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="split split--even">
+      <div class="reveal-up">
+        <span class="eyebrow">Canais</span>
+        <h2 class="section-title">Como falar com a gente</h2>
+        <ul class="contact-list mt-md">
+          <li>
+            <a href="{{WA_LINK}}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.75 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.7 9.8c0 3.9 3 6.6 6.6 6.6.6 0 1.1-.4 1.2-1l.1-.7c.1-.4-.1-.8-.5-1l-1.5-.7c-.3-.1-.7-.1-.9.2l-.4.5c-1-.5-1.9-1.3-2.4-2.4l.5-.4c.3-.2.3-.6.2-.9l-.7-1.5c-.2-.4-.6-.6-1-.5l-.7.1c-.6.1-1 .6-1 1.2z"/></svg>
+              <span><strong>WhatsApp {{contact.whatsappDisplay}}</strong>
+              <span>Canal principal para agendar e tirar dúvidas</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="{{contact.instagram}}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.7" fill="currentColor" stroke="none"/></svg>
+              <span><strong>Instagram {{contact.instagramHandle}}</strong>
+              <span>Bastidores da clínica e conteúdo sobre os tratamentos</span></span>
+            </a>
+          </li>
+          <li>
+            <a href="{{contact.mapsUrl}}" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+              <span><strong>Como chegar</strong>
+              <span>Endereço completo, fotos do espaço e rota no Google Maps</span></span>
+            </a>
+          </li>
+        </ul>
+        <div class="actions mt-lg">
+          <button type="button" class="btn btn--primary" data-agendar>
+            Abrir formulário de agendamento
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal-up stack-sm">
+        <div class="info-card info-card--beige">
+          <h3>Horário de atendimento</h3>
+          <ul class="hours">
+{{FOOTER_HOURS}}
+          </ul>
+          <p class="info-note">Atendimento por horário marcado. Encaixes e remarcações são combinados pelo WhatsApp.</p>
+        </div>
+
+        <div class="info-card info-card--dark">
+          <svg class="pin-deco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>
+          <div>
+            <h3>Onde estamos</h3>
+            <p>O endereço completo, com fotos do espaço e rota a partir da sua localização, fica disponível no perfil da clínica no Google Maps.</p>
+          </div>
+          <a class="btn btn--on-dark" href="{{contact.mapsUrl}}" target="_blank" rel="noopener">
+            Abrir no Google Maps
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
+
+        <figure class="photo">
+          <img src="assets/img/clinica-recepcao.jpg"
+               alt="Recepção da Blume, com balcão branco, poltronas rosas e plantas junto à porta de vidro"
+               width="1000" height="1000" loading="lazy">
+        </figure>
+
+        <!--
+          MAPA INCORPORADO (opcional)
+          Se quiser o mapa dentro da página, abra a clínica no Google Maps →
+          Compartilhar → Incorporar um mapa → copie o valor de src="..." e
+          cole no iframe abaixo, removendo os comentários.
+          Atenção (LGPD): o mapa incorporado carrega recursos do Google e pode
+          registrar dados do visitante. Se usar, mencione isso na Política de
+          Privacidade.
+
+          <div class="map-embed">
+            <iframe src="COLE_AQUI_A_URL_DE_EMBED" title="Mapa com a localização da Blume"
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+          </div>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--beige">
+  <div class="container container--narrow">
+    <div class="section-head section-head--center reveal-up">
+      <span class="eyebrow">Antes de vir</span>
+      <h2 class="section-title">Perguntas sobre o atendimento</h2>
+    </div>
+    <div class="faq reveal-up">
+      <details class="faq__item">
+        <summary>Como funciona a primeira consulta?</summary>
+        <div class="faq__answer">
+          <p>É uma avaliação: conversamos sobre o que te incomoda, fazemos o exame clínico e, quando necessário, solicitamos exames de imagem. Ao final você recebe o diagnóstico, as possibilidades e a ordem sugerida das etapas.</p>
+          <p>Não é necessário chegar com o tratamento escolhido — e nada é decidido na hora se você preferir pensar.</p>
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>Preciso levar algum documento ou exame?</summary>
+        <div class="faq__answer">
+          <p>Leve um documento com foto e, se tiver, radiografias ou tomografias recentes, além da lista de medicamentos de uso contínuo. Se estiver em tratamento com outro profissional, avisar antecipadamente ajuda no planejamento.</p>
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>Vocês atendem convênios? Como funcionam os pagamentos?</summary>
+        <div class="faq__answer">
+          <p>Condições de pagamento e a situação de convênios mudam com o tempo, então preferimos informar isso diretamente pelo WhatsApp {{contact.whatsappDisplay}} — assim você recebe a informação atualizada antes de agendar.</p>
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>E se eu tiver uma urgência?</summary>
+        <div class="faq__answer">
+          <p>Nossos canais digitais não fazem atendimento de urgência: as mensagens são respondidas em horário comercial. Em caso de dor intensa, trauma, sangramento que não para ou inchaço com febre, procure o serviço de saúde mais próximo ou ligue 192 (SAMU).</p>
+        </div>
+      </details>
+      <details class="faq__item">
+        <summary>Preciso desmarcar. Qual a antecedência?</summary>
+        <div class="faq__answer">
+          <p>Trabalhamos com agenda por horário marcado, com tempo reservado para cada paciente. Avisar com pelo menos 24 horas de antecedência permite oferecer o horário a quem está aguardando — e garante que o seu seja remarcado com prioridade.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal-up">
+      <span class="cta-band__mark" aria-hidden="true"></span>
+      <div>
+        <h2>Prefere resolver agora?</h2>
+        <p>Preencha o formulário em menos de um minuto: a sua solicitação chega ao WhatsApp da clínica já escrita e organizada.</p>
+      </div>
+      <div class="cta-band__actions">
+        <button type="button" class="btn btn--on-dark" data-agendar>Agendar avaliação</button>
+        <a class="btn btn--ghost" href="{{WA_LINK}}" target="_blank" rel="noopener">Abrir conversa direta</a>
+      </div>
+    </div>
+  </div>
+</section>
