@@ -97,6 +97,9 @@ home e da página de profissionais. Adicionar alguém é adicionar um objeto:
   "nome": "Letícia Barossi",
   "papel": "Odontopediatria & Resina Composta",
   "papelCurto": "Odontopediatria",     // usado no pop-up, onde o espaço é curto
+  "agenda": "Duas vezes por mês, em datas combinadas",
+  "agendaCurta": "2x por mês",         // cabe na segunda linha do cartão
+  "dias": ["Terça", "Sexta"],          // dias fixos; [] = atende a semana toda
   "foto": "equipe-leticia.jpg",         // arquivo em assets/img/
   "cro": "",                            // vazio = a linha não é publicada
   "whatsapp": "",                       // vazio = usa o número da clínica

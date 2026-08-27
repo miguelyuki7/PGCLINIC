@@ -541,7 +541,7 @@
 
 
 <!-- ============ POP-UP DE AGENDAMENTO ============ -->
-<div class="modal" id="agendarModal" hidden data-especialistas='{"Harmonização Orofacial": {"nome": "Vitória", "papel": "Estética facial", "rotulo": "Harmonização orofacial", "foto": "assets/img/equipe-vitoria.jpg", "whatsapp": "", "pagina": "harmonizacao-orofacial.html"}, "Lentes de Contato Dental e Facetas": {"nome": "Leandro", "papel": "Odontologia clínica", "rotulo": "Lentes e facetas", "foto": "assets/img/equipe-leandro.jpg", "whatsapp": "", "pagina": "lentes-e-facetas.html"}, "Ortodontia Estética": {"nome": "Ana Paula Busch", "papel": "Ortodontia", "rotulo": "Aparelho estético", "foto": "assets/img/equipe-ana-paula.jpg", "whatsapp": "", "pagina": "ortodontia-estetica.html"}, "Alinhadores invisíveis": {"nome": "Ana Paula Busch", "papel": "Ortodontia", "rotulo": "Alinhadores invisíveis", "foto": "assets/img/equipe-ana-paula.jpg", "whatsapp": "", "pagina": "ortodontia-estetica.html"}, "Reabilitação Oral": {"nome": "Leandro", "papel": "Odontologia clínica", "rotulo": "Implantes e próteses", "foto": "assets/img/equipe-leandro.jpg", "whatsapp": "", "pagina": "reabilitacao-oral.html"}, "Odontopediatria": {"nome": "Letícia Barossi", "papel": "Odontopediatria", "rotulo": "Odontopediatria", "foto": "assets/img/equipe-leticia.jpg", "whatsapp": "", "pagina": "odontologia-preventiva.html"}, "Odontologia Preventiva": {"nome": "Letícia Barossi", "papel": "Odontopediatria", "rotulo": "Prevenção e limpeza", "foto": "assets/img/equipe-leticia.jpg", "whatsapp": "", "pagina": "odontologia-preventiva.html"}, "Avaliação geral": {"nome": "", "papel": "", "rotulo": "Ainda não sei", "foto": "", "whatsapp": "", "pagina": "tratamentos.html"}}'>
+<div class="modal" id="agendarModal" hidden data-especialistas='{"Harmonização Orofacial": {"nome": "Vitória", "papel": "Estética facial", "rotulo": "Harmonização orofacial", "agenda": "", "dias": [], "foto": "assets/img/equipe-vitoria.jpg", "whatsapp": "", "pagina": "harmonizacao-orofacial.html"}, "Lentes de Contato Dental e Facetas": {"nome": "Leandro", "papel": "Odontologia clínica", "rotulo": "Lentes e facetas", "agenda": "", "dias": [], "foto": "assets/img/equipe-leandro.jpg", "whatsapp": "", "pagina": "lentes-e-facetas.html"}, "Ortodontia Estética": {"nome": "Ana Paula Busch", "papel": "Ortodontia", "rotulo": "Aparelho estético", "agenda": "Terças e sextas, toda semana", "dias": ["Terça", "Sexta"], "foto": "assets/img/equipe-ana-paula.jpg", "whatsapp": "", "pagina": "ortodontia-estetica.html"}, "Alinhadores invisíveis": {"nome": "Ana Paula Busch", "papel": "Ortodontia", "rotulo": "Alinhadores invisíveis", "agenda": "Terças e sextas, toda semana", "dias": ["Terça", "Sexta"], "foto": "assets/img/equipe-ana-paula.jpg", "whatsapp": "", "pagina": "ortodontia-estetica.html"}, "Reabilitação Oral": {"nome": "Leandro", "papel": "Odontologia clínica", "rotulo": "Implantes e próteses", "agenda": "", "dias": [], "foto": "assets/img/equipe-leandro.jpg", "whatsapp": "", "pagina": "reabilitacao-oral.html"}, "Odontopediatria": {"nome": "Letícia Barossi", "papel": "Odontopediatria", "rotulo": "Odontopediatria", "agenda": "Duas vezes por mês, em datas combinadas", "dias": [], "foto": "assets/img/equipe-leticia.jpg", "whatsapp": "", "pagina": "odontologia-preventiva.html"}, "Odontologia Preventiva": {"nome": "Letícia Barossi", "papel": "Odontopediatria", "rotulo": "Prevenção e limpeza", "agenda": "Duas vezes por mês, em datas combinadas", "dias": [], "foto": "assets/img/equipe-leticia.jpg", "whatsapp": "", "pagina": "odontologia-preventiva.html"}, "Avaliação geral": {"nome": "", "papel": "", "rotulo": "Ainda não sei", "agenda": "", "dias": [], "foto": "", "whatsapp": "", "pagina": "tratamentos.html"}}'>
   <div class="modal__scrim" data-modal-close></div>
 
   <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="agendarTitulo">
@@ -561,14 +561,13 @@
       <section class="step-panel" data-step="1">
         <span class="eyebrow">Agendamento</span>
         <h2 class="modal__title" id="agendarTitulo">Qual tratamento te interessa?</h2>
-        <p class="modal__intro">Escolha abaixo e a gente já direciona para quem cuida dessa área.</p>
 
         <div class="picks">
           <button type="button" class="pick" data-pick="Harmonização Orofacial">
             <img class="pick__face" src="assets/img/equipe-vitoria.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Harmonização orofacial</strong>
-              <span class="pick__who">com Vitória · Estética facial</span>
+              <span class="pick__who">Vitória · Estética facial</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -576,7 +575,7 @@
             <img class="pick__face" src="assets/img/equipe-leandro.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Lentes e facetas</strong>
-              <span class="pick__who">com Leandro · Odontologia clínica</span>
+              <span class="pick__who">Leandro · Odontologia clínica</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -584,7 +583,7 @@
             <img class="pick__face" src="assets/img/equipe-ana-paula.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Aparelho estético</strong>
-              <span class="pick__who">com Ana Paula Busch · Ortodontia</span>
+              <span class="pick__who">Ana Paula Busch · ter e sex</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -592,7 +591,7 @@
             <img class="pick__face" src="assets/img/equipe-ana-paula.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Alinhadores invisíveis</strong>
-              <span class="pick__who">com Ana Paula Busch · Ortodontia</span>
+              <span class="pick__who">Ana Paula Busch · ter e sex</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -600,7 +599,7 @@
             <img class="pick__face" src="assets/img/equipe-leandro.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Implantes e próteses</strong>
-              <span class="pick__who">com Leandro · Odontologia clínica</span>
+              <span class="pick__who">Leandro · Odontologia clínica</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -608,7 +607,7 @@
             <img class="pick__face" src="assets/img/equipe-leticia.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Odontopediatria</strong>
-              <span class="pick__who">com Letícia Barossi · Odontopediatria</span>
+              <span class="pick__who">Letícia Barossi · 2x por mês</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -616,7 +615,7 @@
             <img class="pick__face" src="assets/img/equipe-leticia.jpg" alt="" width="640" height="640" aria-hidden="true">
             <span class="pick__text">
               <strong>Prevenção e limpeza</strong>
-              <span class="pick__who">com Letícia Barossi · Odontopediatria</span>
+              <span class="pick__who">Letícia Barossi · 2x por mês</span>
             </span>
             <span class="pick__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </button>
@@ -642,33 +641,23 @@
           <img class="chosen__face" id="agendarFace" src="assets/img/blume-monograma.png" alt="" width="640" height="640" aria-hidden="true">
           <span class="chosen__text">
             <strong id="agendarTratamentoLabel">Avaliação geral</strong>
-            <span id="agendarEspecialistaLabel">A equipe indica o melhor caminho</span>
+            <span id="agendarEspecialistaLabel">A equipe indica o caminho</span>
           </span>
         </div>
+        <p class="chosen__agenda" id="agendarAgenda" hidden></p>
 
         <form class="agendar-form" id="agendarForm" novalidate>
           <input type="hidden" id="agTratamento" name="tratamento" value="Avaliação geral">
 
-          <div class="field-row">
-            <div class="field">
-              <label for="agNome">Seu nome <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Nome e sobrenome">
-              <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
-            </div>
-            <div class="field">
-              <label for="agTelefone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="agTelefone" name="telefone" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000" maxlength="16">
-              <p class="field__error" data-error-for="agTelefone" hidden>Informe um número com DDD.</p>
-            </div>
+          <div class="field">
+            <label for="agNome">Seu nome <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+            <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
           </div>
 
-          <fieldset class="field field--chips">
-            <legend>Melhor período</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
-              <label class="chip"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
-              <label class="chip"><input type="radio" name="periodo" value="Indiferente" checked><span>Tanto faz</span></label>
-            </div>
+          <fieldset class="field field--chips" id="agQuando">
+            <legend id="agQuandoLegenda">Melhor período</legend>
+            <div class="chips" id="agQuandoChips"></div>
           </fieldset>
 
           <details class="extra">
@@ -679,17 +668,11 @@
             </div>
           </details>
 
-          <label class="consent">
-            <input type="checkbox" id="agConsent" name="consent" required>
-            <span>Autorizo o uso dos meus dados para este contato, conforme a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</span>
-          </label>
-          <p class="field__error" data-error-for="agConsent" hidden>Precisamos do seu consentimento para seguir.</p>
-
           <button type="submit" class="btn btn--primary btn--block">
             Enviar pelo WhatsApp
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="agendar-form__note">Seg a sex, 09:00–12:00 e 13:30–18:30. Não atendemos urgências por aqui.</p>
+          <p class="agendar-form__note">Ao enviar você abre o WhatsApp com a mensagem pronta e concorda com a <a href="politica-de-privacidade.html">Política de Privacidade</a>. Não atendemos urgências por aqui.</p>
         </form>
       </section>
 

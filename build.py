@@ -156,6 +156,17 @@ def team_cards(cfg: dict, completo: bool, missing: list[str] | None = None) -> s
     """Cartões da equipe. `completo` inclui áreas de atuação (página de equipe)."""
     blocos = []
     for p in cfg["team"]:
+        atende = ""
+        if p["agenda"]:
+            atende = (
+                '          <span class="pro__atende">'
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+                'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>'
+                '<path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
+                f'{p["agenda"]}</span>\n'
+            )
+
         registro = ""
         if p["cro"]:
             registro = f'          <span class="pro__cro">CRO/{cfg["address"]["state"]} {p["cro"]}</span>\n'
@@ -174,6 +185,7 @@ def team_cards(cfg: dict, completo: bool, missing: list[str] | None = None) -> s
             f'            <h3>{p["nome"]}</h3>\n'
             f'            <span class="pro__role">{p["papel"]}</span>\n'
             "          </div>\n"
+            + atende
             + registro
             + f'          <p class="pro__bio">{p["bio"]}</p>\n'
             + atuacao
@@ -208,7 +220,10 @@ def agendar_picks(cfg: dict) -> str:
                 f'<img class="pick__face" src="assets/img/{pessoa["foto"]}" alt="" '
                 f'width="640" height="640" aria-hidden="true">'
             )
-            quem = f'<span class="pick__who">com {pessoa["nome"]} · {pessoa["papelCurto"]}</span>'
+            # Quando há agenda restrita ela pesa mais que o cargo: evita que
+            # alguém escolha e só descubra depois que a profissional vem 2x por mês.
+            complemento = pessoa["agendaCurta"] or pessoa["papelCurto"]
+            quem = f'<span class="pick__who">{pessoa["nome"]} · {complemento}</span>'
         else:
             visual = '<span class="pick__face pick__face--mark" aria-hidden="true"></span>'
             quem = '<span class="pick__who">A equipe indica o caminho</span>'
@@ -235,6 +250,8 @@ def agendar_dados(cfg: dict) -> str:
             "nome": pessoa["nome"] if pessoa else "",
             "papel": pessoa["papelCurto"] if pessoa else "",
             "rotulo": op.get("rotulo") or op["tratamento"],
+            "agenda": pessoa["agenda"] if pessoa else "",
+            "dias": pessoa["dias"] if pessoa else [],
             "foto": f'assets/img/{pessoa["foto"]}' if pessoa else "",
             # Número próprio da especialista quando houver; senão, o da clínica.
             "whatsapp": (pessoa.get("whatsapp") or "") if pessoa else "",

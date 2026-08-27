@@ -182,19 +182,53 @@
       el.setAttribute('data-passo', String(n));
     }
 
+    var avisoAgenda = doc.getElementById('agendarAgenda');
+    var legendaQuando = doc.getElementById('agQuandoLegenda');
+    var chipsQuando = doc.getElementById('agQuandoChips');
+
+    /* Quem atende em dias fixos pede escolha de DIA; quem atende a semana
+       toda pede período. Uma pergunta só, nos dois casos. */
+    function montarQuando(info) {
+      if (!chipsQuando) return;
+      var dias = (info && info.dias) || [];
+      var opcoes = dias.length ? dias.concat(['Tanto faz'])
+                              : ['Manhã', 'Tarde', 'Tanto faz'];
+      legendaQuando.textContent = dias.length ? 'Melhor dia' : 'Melhor período';
+      chipsQuando.textContent = '';
+      opcoes.forEach(function (valor, i) {
+        var label = doc.createElement('label');
+        label.className = 'chip';
+        var input = doc.createElement('input');
+        input.type = 'radio';
+        input.name = 'quando';
+        input.value = valor;
+        if (i === opcoes.length - 1) input.checked = true;
+        var span = doc.createElement('span');
+        span.textContent = valor;
+        label.appendChild(input);
+        label.appendChild(span);
+        chipsQuando.appendChild(label);
+      });
+    }
+
     function escolher(tratamento) {
       var info = mapa[tratamento] || {};
       campoTratamento.value = tratamento;
       rotuloTratamento.textContent = info.rotulo || tratamento;
-      if (info.nome) {
-        rotuloEspecialista.textContent = 'com ' + info.nome + ' · ' + info.papel;
-      } else {
-        rotuloEspecialista.textContent = 'A equipe indica o caminho';
-      }
+      rotuloEspecialista.textContent = info.nome
+        ? 'com ' + info.nome + ' · ' + info.papel
+        : 'A equipe indica o caminho';
+
       if (face) {
         face.src = info.foto || 'assets/img/blume-monograma.png';
         face.classList.toggle('chosen__face--mark', !info.foto);
       }
+      if (avisoAgenda) {
+        avisoAgenda.textContent = info.agenda || '';
+        avisoAgenda.hidden = !info.agenda;
+      }
+      montarQuando(info);
+
       mostrar(2);
       var nome = doc.getElementById('agNome');
       if (nome) nome.focus({ preventScroll: true });
@@ -234,31 +268,19 @@
       });
     });
 
+    montarQuando({});   // estado inicial, antes de qualquer escolha
+
     return { overlay: ov, form: form, mostrar: mostrar, mapa: mapa };
   })();
 
   /* --------------------------------------------------- 4. formulário/WhatsApp */
+  /* Só o nome é pedido. O número de quem escreve chega junto com a mensagem no
+     WhatsApp, então perguntar seria redundante — e o site não guarda nada. */
   (function bookingForm() {
     if (!agendar || !agendar.form) return;
     var form = agendar.form;
     var fallback = doc.getElementById('agendarFallback');
-    var telefone = doc.getElementById('agTelefone');
-
-    // Número da clínica, lido do botão flutuante — fica só num lugar (o config).
     var numeroClinica = WHATSAPP.replace(/^.*wa\.me\//, '').split('?')[0];
-
-    if (telefone) {
-      on(telefone, 'input', function () {
-        var d = telefone.value.replace(/\D/g, '').slice(0, 11);
-        var out = d;
-        if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
-        if (d.length > 6) {
-          var cut = d.length > 10 ? 7 : 6;
-          out = '(' + d.slice(0, 2) + ') ' + d.slice(2, cut) + '-' + d.slice(cut);
-        }
-        telefone.value = out;
-      });
-    }
 
     function setError(field, message) {
       var box = form.querySelector('[data-error-for="' + field.id + '"]');
@@ -273,56 +295,40 @@
 
     function validate() {
       var nome = doc.getElementById('agNome');
-      var consent = doc.getElementById('agConsent');
-      var ok = true;
-      var primeiro = null;
-
       if (nome.value.trim().length < 2) {
-        setError(nome, 'Informe o seu nome.'); ok = false; primeiro = nome;
-      } else setError(nome, '');
-
-      var digitos = telefone.value.replace(/\D/g, '');
-      if (digitos.length < 10 || digitos.length > 11) {
-        setError(telefone, 'Informe um número com DDD, ex.: (48) 99126-2663.');
-        ok = false; primeiro = primeiro || telefone;
-      } else setError(telefone, '');
-
-      if (!consent.checked) {
-        setError(consent, 'Precisamos do seu consentimento para seguir.');
-        ok = false; primeiro = primeiro || consent;
-      } else setError(consent, '');
-
-      if (primeiro) primeiro.focus();
-      return ok;
-    }
-
-    function marcado(name) {
-      var el = form.querySelector('input[name="' + name + '"]:checked');
-      return el ? el.value : '';
+        setError(nome, 'Informe o seu nome.');
+        nome.focus();
+        return false;
+      }
+      return setError(nome, '');
     }
 
     function montarMensagem(info) {
-      var tratamento = doc.getElementById('agTratamento').value;
-      var mensagem = doc.getElementById('agMensagem').value.trim();
+      var tratamento = campoValor('agTratamento');
+      var observacao = campoValor('agMensagem').trim();
+      var quando = form.querySelector('input[name="quando"]:checked');
       var linhas = ['Olá! Gostaria de agendar uma avaliação na Blume.', ''];
       if (info && info.nome) linhas.push('Para: ' + info.nome + ' — ' + info.papel);
-      linhas.push(
-        'Interesse: ' + tratamento,
-        'Nome: ' + doc.getElementById('agNome').value.trim(),
-        'WhatsApp: ' + telefone.value,
-        'Melhor período: ' + marcado('periodo')
-      );
-      if (mensagem) linhas.push('Observação: ' + mensagem);
+      linhas.push('Interesse: ' + tratamento);
+      linhas.push('Nome: ' + campoValor('agNome').trim());
+      if (quando && quando.value !== 'Tanto faz') {
+        linhas.push((info && info.dias && info.dias.length ? 'Melhor dia: ' : 'Melhor período: ') + quando.value);
+      }
+      if (observacao) linhas.push('Observação: ' + observacao);
       linhas.push('', 'Enviado pelo site da Blume.');
       return linhas.join('\n');
+    }
+
+    function campoValor(id) {
+      var el = doc.getElementById(id);
+      return el ? el.value : '';
     }
 
     on(form, 'submit', function (evt) {
       evt.preventDefault();
       if (!validate()) return;
 
-      var info = agendar.mapa[doc.getElementById('agTratamento').value] || {};
-      // Número próprio da especialista quando cadastrado; senão, o da clínica.
+      var info = agendar.mapa[campoValor('agTratamento')] || {};
       var destino = (info.whatsapp || '').replace(/\D/g, '') || numeroClinica;
       var link = 'https://wa.me/' + destino + '?text=' + encodeURIComponent(montarMensagem(info));
 
@@ -334,12 +340,8 @@
       if (h) h.focus({ preventScroll: true });
     });
 
-    all('input,select,textarea', form).forEach(function (field) {
-      ['input', 'change'].forEach(function (evt) {
-        on(field, evt, function () {
-          if (field.getAttribute('aria-invalid') === 'true') setError(field, '');
-        });
-      });
+    on(form, 'input', function (evt) {
+      if (evt.target.getAttribute('aria-invalid') === 'true') setError(evt.target, '');
     });
   })();
 

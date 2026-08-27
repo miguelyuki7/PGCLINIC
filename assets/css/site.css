@@ -535,6 +535,14 @@ main,.site-footer{ position:relative; z-index:1; }
 }
 .pro__list{ display:grid; gap:8px; }
 .pro__list li{ position:relative; padding-left:19px; font-size:.9rem; color:var(--ink-muted); }
+.pro__atende{
+  display:inline-flex; align-items:center; gap:8px; align-self:flex-start;
+  padding:6px 13px; border-radius:var(--radius-full);
+  background:var(--beige); color:var(--olive-deep);
+  font-size:.78rem;
+}
+.section--warm .pro__atende,.pro .pro__atende{ background:var(--cream-warm); }
+.pro__atende svg{ width:14px; height:14px; color:var(--gold); flex-shrink:0; }
 .pro__list li::before{
   content:''; position:absolute; left:0; top:.6em;
   width:6px; height:6px; border-radius:50%; background:var(--gold);
@@ -987,6 +995,14 @@ main,.site-footer{ position:relative; z-index:1; }
 .chosen__text{ display:grid; gap:1px; min-width:0; }
 .chosen__text strong{ font-weight:500; font-size:.95rem; color:var(--olive-deep); }
 .chosen__text span{ font-size:.78rem; color:var(--ink-muted); }
+.chosen__agenda{
+  display:flex; align-items:baseline; gap:8px;
+  margin-top:-8px; padding:9px 14px;
+  border:1px dashed var(--line-strong); border-radius:var(--radius-sm);
+  font-size:.8rem; color:var(--olive);
+}
+.chosen__agenda::before{ content:'Atende'; font-family:var(--font-mono); font-size:.62rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--gold); flex-shrink:0; }
 
 .extra summary{
   cursor:pointer; list-style:none; display:inline-flex; align-items:center; gap:7px;

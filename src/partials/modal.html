@@ -19,7 +19,6 @@
       <section class="step-panel" data-step="1">
         <span class="eyebrow">Agendamento</span>
         <h2 class="modal__title" id="agendarTitulo">Qual tratamento te interessa?</h2>
-        <p class="modal__intro">Escolha abaixo e a gente já direciona para quem cuida dessa área.</p>
 
         <div class="picks">
 {{AGENDAR_PICKS}}
@@ -37,33 +36,23 @@
           <img class="chosen__face" id="agendarFace" src="assets/img/blume-monograma.png" alt="" width="640" height="640" aria-hidden="true">
           <span class="chosen__text">
             <strong id="agendarTratamentoLabel">Avaliação geral</strong>
-            <span id="agendarEspecialistaLabel">A equipe indica o melhor caminho</span>
+            <span id="agendarEspecialistaLabel">A equipe indica o caminho</span>
           </span>
         </div>
+        <p class="chosen__agenda" id="agendarAgenda" hidden></p>
 
         <form class="agendar-form" id="agendarForm" novalidate>
           <input type="hidden" id="agTratamento" name="tratamento" value="Avaliação geral">
 
-          <div class="field-row">
-            <div class="field">
-              <label for="agNome">Seu nome <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Nome e sobrenome">
-              <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
-            </div>
-            <div class="field">
-              <label for="agTelefone">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="agTelefone" name="telefone" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000" maxlength="16">
-              <p class="field__error" data-error-for="agTelefone" hidden>Informe um número com DDD.</p>
-            </div>
+          <div class="field">
+            <label for="agNome">Seu nome <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="agNome" name="nome" autocomplete="name" required placeholder="Como podemos te chamar?">
+            <p class="field__error" data-error-for="agNome" hidden>Informe o seu nome.</p>
           </div>
 
-          <fieldset class="field field--chips">
-            <legend>Melhor período</legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="periodo" value="Manhã"><span>Manhã</span></label>
-              <label class="chip"><input type="radio" name="periodo" value="Tarde"><span>Tarde</span></label>
-              <label class="chip"><input type="radio" name="periodo" value="Indiferente" checked><span>Tanto faz</span></label>
-            </div>
+          <fieldset class="field field--chips" id="agQuando">
+            <legend id="agQuandoLegenda">Melhor período</legend>
+            <div class="chips" id="agQuandoChips"></div>
           </fieldset>
 
           <details class="extra">
@@ -74,17 +63,11 @@
             </div>
           </details>
 
-          <label class="consent">
-            <input type="checkbox" id="agConsent" name="consent" required>
-            <span>Autorizo o uso dos meus dados para este contato, conforme a <a href="politica-de-privacidade.html">Política de Privacidade</a>.</span>
-          </label>
-          <p class="field__error" data-error-for="agConsent" hidden>Precisamos do seu consentimento para seguir.</p>
-
           <button type="submit" class="btn btn--primary btn--block">
             Enviar pelo WhatsApp
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <p class="agendar-form__note">Seg a sex, 09:00–12:00 e 13:30–18:30. Não atendemos urgências por aqui.</p>
+          <p class="agendar-form__note">Ao enviar você abre o WhatsApp com a mensagem pronta e concorda com a <a href="politica-de-privacidade.html">Política de Privacidade</a>. Não atendemos urgências por aqui.</p>
         </form>
       </section>
 
