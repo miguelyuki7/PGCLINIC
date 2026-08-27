@@ -40,11 +40,47 @@ def data_uri(filename: str) -> str:
         return f"data:{mime};base64," + base64.b64encode(fh.read()).decode("ascii")
 
 
-def inline_images(text: str, uris: dict[str, str]) -> str:
+# 1x1 transparente: ocupa o src até o script trocar pela imagem real.
+PIXEL = ("data:image/gif;base64,"
+         "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7")
+
+IMG_ATTR_RE = re.compile(r'src="(?:assets/img/|\.\./img/)([^"]+)"')
+
+
+def var_name(filename: str) -> str:
+    return "--img-" + re.sub(r"[^a-z0-9]+", "-", filename.lower()).strip("-")
+
+
+def inline_css_images(css: str, uris: dict[str, str]) -> tuple[str, str]:
+    """No CSS, cada imagem vira uma variável em :root.
+
+    O CSS usa a máscara do monograma em vários lugares; embutir o data URI em
+    cada um multiplicaria o arquivo. Com variável, o dado aparece uma só vez.
+    """
+    usadas = {}
     for name, uri in uris.items():
-        text = text.replace(f"assets/img/{name}", uri)
-        text = text.replace(f"../img/{name}", uri)
-    return text
+        for ref in (f"../img/{name}", f"assets/img/{name}"):
+            if ref in css:
+                css = css.replace(f"url('{ref}')", f"var({var_name(name)})")
+                css = css.replace(f"url(\"{ref}\")", f"var({var_name(name)})")
+                css = css.replace(ref, uri)  # qualquer sobra vira o dado mesmo
+                usadas[name] = uri
+    raiz = "\n".join(f"  {var_name(n)}: url(\"{u}\");" for n, u in usadas.items())
+    return css, f":root{{\n{raiz}\n}}\n"
+
+
+def inline_html_images(html: str) -> tuple[str, set[str]]:
+    """No HTML, cada <img> guarda só o nome do arquivo; o script hidrata depois.
+
+    Assim uma foto usada em oito cartões é transportada uma única vez.
+    """
+    usadas: set[str] = set()
+
+    def troca(m: "re.Match[str]") -> str:
+        usadas.add(m.group(1))
+        return f'src="{PIXEL}" data-img="{m.group(1)}"'
+
+    return IMG_ATTR_RE.sub(troca, html), usadas
 
 
 def escape_html_ascii(text: str) -> str:
@@ -75,6 +111,11 @@ def main() -> int:
     shared["FOOTER_HOURS"] = build.footer_hours(cfg)
     shared["LEGAL_IDS"] = build.legal_ids(cfg, [])
     shared["CREDITO"] = build.credito(cfg)
+    shared["TEAM_CARDS"] = build.team_cards(cfg, completo=True)
+    shared["TEAM_CARDS_SHORT"] = build.team_cards(cfg, completo=False)
+    shared["GALLERY"] = build.gallery(cfg)
+    shared["AGENDAR_PICKS"] = build.agendar_picks(cfg)
+    shared["AGENDAR_DADOS"] = build.agendar_dados(cfg)
     shared["NAV_DESKTOP"] = build.nav_desktop("index.html")
     shared["NAV_MOBILE"] = build.nav_mobile("index.html")
 
@@ -101,7 +142,7 @@ def main() -> int:
             f'{conteudo}\n</div>'
         )
 
-    css = inline_images(build.read(ROOT, "assets", "css", "site.css"), uris)
+    css, css_root = inline_css_images(build.read(ROOT, "assets", "css", "site.css"), uris)
     gsap_js = escape_js_ascii(build.read(ROOT, "assets", "js", "gsap.min.js"))
     st_js = escape_js_ascii(build.read(ROOT, "assets", "js", "scrolltrigger.min.js"))
     site_js = escape_js_ascii(build.read(ROOT, "assets", "js", "site.js"))
@@ -111,6 +152,15 @@ def main() -> int:
              "&family=Jost:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap")
 
     router = escape_js_ascii(ROUTER.replace("__TRATAMENTOS__", json.dumps([s for s, _ in build.TRATAMENTOS])))
+
+    partes = [header, chr(10).join(rotas), footer, float_dock, modal]
+    partes_limpas, usadas = [], set()
+    for parte in partes:
+        limpa, nomes = inline_html_images(parte)
+        partes_limpas.append(limpa)
+        usadas |= nomes
+    header, rotas_html, footer, float_dock, modal = partes_limpas
+    img_json = json.dumps({n: uris[n] for n in sorted(usadas) if n in uris})
 
     doc = f"""<title>Blume Odontologia &amp; Estética</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -130,6 +180,7 @@ def main() -> int:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{fonts}">
 <style>
+{css_root}
 {css}
 
 /* --- só na prévia de arquivo único --- */
@@ -161,13 +212,13 @@ def main() -> int:
 
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
 
-{inline_images(header, uris)}
+{header}
 
 <main id="conteudo">
-{inline_images(chr(10).join(rotas), uris)}
+{rotas_html}
 </main>
 
-{inline_images(footer, uris)}
+{footer}
 
 {float_dock}
 
@@ -176,6 +227,21 @@ def main() -> int:
 <script>{gsap_js}</script>
 <script>{st_js}</script>
 <script>{site_js}</script>
+<script type="application/json" id="blume-imgs">{img_json}</script>
+<script>
+/* Hidrata as imagens a partir do mapa acima: cada arquivo viaja uma vez, mesmo
+   aparecendo em vários cartões. */
+(function(){{
+  var fonte = document.getElementById('blume-imgs');
+  if (!fonte) return;
+  var mapa;
+  try {{ mapa = JSON.parse(fonte.textContent); }} catch (e) {{ return; }}
+  Array.prototype.forEach.call(document.querySelectorAll('img[data-img]'), function (img) {{
+    var uri = mapa[img.getAttribute('data-img')];
+    if (uri) img.src = uri;
+  }});
+}})();
+</script>
 <script>{router}</script>
 """
 
@@ -193,6 +259,13 @@ def main() -> int:
     doc = escape_html_ascii(doc)
     for i, bloco in enumerate(scripts):
         doc = doc.replace(f"@@SCRIPT{i}@@", bloco)
+
+    # Mesma rede de segurança do build.py: um token {{...}} sem resolver não
+    # pode passar calado — foi assim que {{AGENDAR_DADOS}} chegou publicado uma vez.
+    pendentes = sorted(set(build.TOKEN_RE.findall(doc)))
+    if pendentes:
+        print(f"ERRO: tokens não resolvidos na prévia: {', '.join(pendentes)}")
+        return 1
 
     nao_ascii = [(i, c) for i, c in enumerate(doc) if ord(c) > 127]
     if nao_ascii:

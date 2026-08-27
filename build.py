@@ -135,6 +135,115 @@ def nav_mobile(current: str) -> str:
 
 
 # --------------------------------------------------------------------------- #
+# Equipe, galeria do espaço e cartões do pop-up — todos saem de site.config.json
+# --------------------------------------------------------------------------- #
+ARROW = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+)
+
+
+def _foto_pessoa(p: dict, largura: int, classe: str, lazy: bool) -> str:
+    return (
+        f'<img class="{classe}" src="assets/img/{p["foto"]}" '
+        f'alt="{p["nome"]}, {p["papel"].replace("&", "e")} na Blume" '
+        f'width="{largura}" height="{largura}"' + (' loading="lazy"' if lazy else "") + ">"
+    )
+
+
+def team_cards(cfg: dict, completo: bool, missing: list[str] | None = None) -> str:
+    """Cartões da equipe. `completo` inclui áreas de atuação (página de equipe)."""
+    blocos = []
+    for p in cfg["team"]:
+        registro = ""
+        if p["cro"]:
+            registro = f'          <span class="pro__cro">CRO/{cfg["address"]["state"]} {p["cro"]}</span>\n'
+        elif missing is not None:
+            missing.append(f'team[{p["id"]}].cro')
+
+        atuacao = ""
+        if completo and p["atuacao"]:
+            itens = "\n".join(f'            <li>{i}</li>' for i in p["atuacao"])
+            atuacao = f'          <ul class="pro__list">\n{itens}\n          </ul>\n'
+
+        blocos.append(
+            '        <article class="pro">\n'
+            f'          {_foto_pessoa(p, 640, "pro__photo", not completo)}\n'
+            '          <div>\n'
+            f'            <h3>{p["nome"]}</h3>\n'
+            f'            <span class="pro__role">{p["papel"]}</span>\n'
+            "          </div>\n"
+            + registro
+            + f'          <p class="pro__bio">{p["bio"]}</p>\n'
+            + atuacao
+            + f'          <p class="pro__quote">"{p["frase"]}"</p>\n'
+            "        </article>"
+        )
+    return "\n".join(blocos)
+
+
+def gallery(cfg: dict) -> str:
+    blocos = []
+    for i, f in enumerate(cfg["espaco"]):
+        destaque = ' gallery__item--wide' if i == 0 else ""
+        blocos.append(
+            f'        <figure class="gallery__item{destaque}">\n'
+            f'          <img src="assets/img/{f["foto"]}" alt="{f["alt"]}" '
+            f'width="1000" height="1000" loading="lazy">\n'
+            f'          <figcaption>{f["legenda"]}</figcaption>\n'
+            "        </figure>"
+        )
+    return "\n".join(blocos)
+
+
+def agendar_picks(cfg: dict) -> str:
+    """Os cartões do primeiro passo do pop-up: tratamento + quem responde."""
+    pessoas = {p["id"]: p for p in cfg["team"]}
+    blocos = []
+    for op in cfg["agendar"]:
+        pessoa = pessoas.get(op["especialista"])
+        if pessoa:
+            visual = (
+                f'<img class="pick__face" src="assets/img/{pessoa["foto"]}" alt="" '
+                f'width="640" height="640" aria-hidden="true">'
+            )
+            quem = f'<span class="pick__who">com {pessoa["nome"]} · {pessoa["papelCurto"]}</span>'
+        else:
+            visual = '<span class="pick__face pick__face--mark" aria-hidden="true"></span>'
+            quem = '<span class="pick__who">A equipe indica o caminho</span>'
+        blocos.append(
+            f'          <button type="button" class="pick" data-pick="{op["tratamento"]}">\n'
+            f'            {visual}\n'
+            '            <span class="pick__text">\n'
+            f'              <strong>{op.get("rotulo") or op["tratamento"]}</strong>\n'
+            f'              {quem}\n'
+            "            </span>\n"
+            f'            <span class="pick__go" aria-hidden="true">{ARROW}</span>\n'
+            "          </button>"
+        )
+    return "\n".join(blocos)
+
+
+def agendar_dados(cfg: dict) -> str:
+    """Mesmo mapa entregue ao JavaScript, para montar a mensagem do WhatsApp."""
+    pessoas = {p["id"]: p for p in cfg["team"]}
+    mapa = {}
+    for op in cfg["agendar"]:
+        pessoa = pessoas.get(op["especialista"])
+        mapa[op["tratamento"]] = {
+            "nome": pessoa["nome"] if pessoa else "",
+            "papel": pessoa["papelCurto"] if pessoa else "",
+            "rotulo": op.get("rotulo") or op["tratamento"],
+            "foto": f'assets/img/{pessoa["foto"]}' if pessoa else "",
+            # Número próprio da especialista quando houver; senão, o da clínica.
+            "whatsapp": (pessoa.get("whatsapp") or "") if pessoa else "",
+            "pagina": op["pagina"],
+        }
+    return json.dumps(mapa, ensure_ascii=False)
+
+
+# --------------------------------------------------------------------------- #
 # Rodapé: horários, identificação legal e crédito
 # --------------------------------------------------------------------------- #
 def footer_hours(cfg: dict) -> str:
@@ -328,6 +437,11 @@ def main() -> int:
     shared["FOOTER_HOURS"] = footer_hours(cfg)
     shared["LEGAL_IDS"] = legal_ids(cfg, missing)
     shared["CREDITO"] = credito(cfg)
+    shared["TEAM_CARDS"] = team_cards(cfg, completo=True, missing=missing)
+    shared["TEAM_CARDS_SHORT"] = team_cards(cfg, completo=False)
+    shared["GALLERY"] = gallery(cfg)
+    shared["AGENDAR_PICKS"] = agendar_picks(cfg)
+    shared["AGENDAR_DADOS"] = agendar_dados(cfg)
 
     pages = sorted(f for f in os.listdir(os.path.join(SRC, "pages")) if f.endswith(".html"))
     written, indexable = [], []
@@ -391,8 +505,9 @@ def main() -> int:
         print("AVISO — dados ainda não preenchidos em site.config.json:")
         for field in dict.fromkeys(missing):
             print(f"  · {field}")
-        print("  Enquanto estiverem vazios, essas linhas não são publicadas no rodapé")
-        print("  (preferimos omitir a inventar CNPJ, CRO ou endereço).")
+        print("  Enquanto estiverem vazios, essas linhas não são publicadas — nem no")
+        print("  rodapé, nem nos cartões da equipe. Preferimos omitir a inventar CNPJ,")
+        print("  CRO ou endereço. Anunciar especialidade exige o registro no CRO.")
     return 0
 
 

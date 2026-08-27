@@ -17,6 +17,7 @@ Há um único lugar para cada coisa:
 | Quero mudar… | Edito… |
 | --- | --- |
 | Telefone, Instagram, horários, dados legais, URL do site | `site.config.json` |
+| Equipe, opções do pop-up, fotos do espaço | `site.config.json` (`team`, `agendar`, `espaco`) |
 | Menu, rodapé, pop-up de agendamento, botões flutuantes | `src/partials/*.html` |
 | `<head>`, SEO, scripts, camada de fundo | `src/layout.html` |
 | O conteúdo de uma página | `src/pages/<pagina>.html` |
@@ -48,6 +49,7 @@ publicadas** — o site nunca exibe CNPJ, CRO ou endereço inventado.
 | --- | --- |
 | `legal.cnpj` | Identificação do fornecedor, exigida pelo Código de Defesa do Consumidor |
 | `legal.responsavelTecnico` e `legal.cro` | A publicidade odontológica no Brasil exige identificar o responsável técnico e o registro no CRO |
+| `team[].cro` de cada profissional | Anunciar especialidade exige a especialidade registrada no CRO e o número à vista. Sem o campo, o cartão sai sem registro |
 | `address.street`, `address.city`, `address.postalCode` | Endereço no rodapé e no JSON-LD (peso alto em busca local) |
 | `site.baseUrl` | URLs canônicas, Open Graph e `sitemap.xml`. Trocar para o domínio real antes de publicar |
 | `contact.email` | Opcional. Se preenchido, aparece no rodapé e no JSON-LD |
@@ -84,30 +86,66 @@ Páginas: `index`, `sobre`, `equipe`, `tratamentos` e as cinco de tratamento
 
 ---
 
-## 4. Pop-up de agendamento
+## 4. Equipe e pop-up de agendamento
 
-Qualquer elemento com `data-agendar` abre o pop-up:
+A equipe vive em `site.config.json` → `team`, e é renderizada nos cartões da
+home e da página de profissionais. Adicionar alguém é adicionar um objeto:
+
+```jsonc
+{
+  "id": "leticia",
+  "nome": "Letícia Barossi",
+  "papel": "Odontopediatria & Resina Composta",
+  "papelCurto": "Odontopediatria",     // usado no pop-up, onde o espaço é curto
+  "foto": "equipe-leticia.jpg",         // arquivo em assets/img/
+  "cro": "",                            // vazio = a linha não é publicada
+  "whatsapp": "",                       // vazio = usa o número da clínica
+  "bio": "…",
+  "atuacao": ["…", "…"],
+  "frase": "…"
+}
+```
+
+O pop-up abre em dois passos:
+
+1. **"Qual tratamento te interessa?"** — cartões com o rosto de quem responde
+   por cada área. A lista vem de `agendar`, que liga tratamento → profissional
+   → página.
+2. **Dados** — nome, WhatsApp e período. O que foi escolhido continua à vista,
+   com um botão para trocar. Observação fica recolhida atrás de um link.
+
+Ao enviar, a mensagem sai nomeando a especialista. Se ela tiver `whatsapp`
+próprio preenchido, a conversa abre no número dela; senão, no da clínica.
+
+Para abrir o pop-up de qualquer lugar:
 
 ```html
 <button type="button" data-agendar>Agendar avaliação</button>
 
-<!-- já com o tratamento pré-selecionado -->
+<!-- pula direto para o passo 2, já com o tratamento escolhido -->
 <button type="button" data-agendar="Ortodontia Estética">Agendar</button>
 ```
 
-O valor precisa ser idêntico a uma das `<option>` do select em
-`src/partials/modal.html`.
+O valor precisa ser idêntico a um `tratamento` da lista `agendar` (o campo
+`rotulo` é só o texto curto exibido, e pode mudar livremente).
 
-Ao enviar, o formulário valida os campos, monta uma mensagem organizada e abre
-o WhatsApp da clínica com o texto pronto — a pessoa só confirma o envio. Não há
-back-end, então nenhum dado é armazenado neste site.
+Não há back-end: nenhum dado é armazenado neste site.
 
-Acessibilidade implementada: `role="dialog"` com `aria-modal`, foco preso dentro
-do pop-up, fechamento por `Esc` e por clique fora, rolagem da página travada
-enquanto aberto, foco devolvido ao botão de origem e mensagens de erro ligadas
-aos campos por `aria-invalid`.
+Acessibilidade implementada: `role="dialog"` com `aria-modal`, foco preso
+dentro do pop-up, fechamento por `Esc` e por clique fora, rolagem da página
+travada enquanto aberto, foco devolvido ao botão de origem, e mensagens de erro
+ligadas aos campos por `aria-invalid`.
 
----
+### Fotos
+
+`espaco` no config alimenta a galeria de `sobre.html`. A primeira foto da lista
+ocupa o dobro de largura no mosaico. Cada item precisa de `alt` descritivo —
+é o que leitores de tela anunciam.
+
+**Sobre antes e depois:** as normas do CFO sobre publicidade odontológica vedam
+divulgar imagens de antes e depois. Elas ficaram fora do site de propósito, e o
+rodapé declara essa conformidade. Se forem adicionadas, o aviso do rodapé passa
+a ser falso.
 
 ## 5. Animação de fundo (GSAP)
 
